@@ -51,6 +51,15 @@
     --radius-lg: 1.25rem;
     --radius-xl: 1.75rem;
     --radius-full: 9999px;
+
+    /* 间距 */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+    --spacing-3xl: 4rem;
     
     /* 时间 */
     --duration-fast: 150ms;
@@ -141,6 +150,7 @@ main {
     width: 100%;
     margin: 0 auto;
     text-align: center;
+    min-height: 0;
 }
 
 /* ============================================
@@ -1035,14 +1045,15 @@ footer:hover .footer-text {
    粒子画布样式 - Particle Canvas (120FPS优化)
    ============================================ */
 #particleCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     opacity: 0.8;
     transform: translateZ(0);
     will-change: transform;
     backface-visibility: hidden;
     perspective: 1000px;
-    contain: strict;
-    min-height: 100vh;
-    min-height: -webkit-fill-available;
 }
 
 /* ============================================
@@ -1242,20 +1253,6 @@ footer:hover .footer-text {
         height: constant(safe-area-inset-bottom, 0);
     }
     
-    #musicToggle, #settingsBtn {
-        min-height: 44px;
-        min-width: 44px;
-    }
-    
-    #musicText {
-        display: none;
-    }
-    
-    #musicToggle {
-        padding: 0.5rem;
-        font-size: 0.875rem;
-    }
-    
     header .flex {
         flex-wrap: wrap;
         gap: 0.5rem;
@@ -1434,7 +1431,6 @@ footer:hover .footer-text {
    焦点状态 - Focus States
    ============================================ */
 button:focus-visible,
-#musicToggle:focus-visible,
 #resetBtn:focus-visible {
     outline: 2px solid var(--secondary-color);
     outline-offset: 2px;
@@ -1815,7 +1811,7 @@ body.theme-changing * {
 }
 
 #musicPlayerContent.hidden {
-    animation: slideUp 0.3s ease-out;
+    animation: musicPanelFadeOut 0.3s ease-out;
 }
 
 @keyframes slideDown {
@@ -1829,7 +1825,7 @@ body.theme-changing * {
     }
 }
 
-@keyframes slideUp {
+@keyframes musicPanelFadeOut {
     from {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -1901,7 +1897,7 @@ body.theme-changing * {
         rgba(255, 255, 255, 0.3) 50%,
         transparent 100%
     );
-    animation: progressGlow 1.5s ease-in-out infinite;
+    animation: progressSlide 1.5s ease-in-out infinite;
 }
 
 @keyframes progressShimmer {
@@ -1909,15 +1905,15 @@ body.theme-changing * {
     100% { background-position: -200% 0; }
 }
 
-@keyframes progressGlow {
+@keyframes progressSlide {
     0%, 100% { transform: translateX(-100%); }
     50% { transform: translateX(100%); }
 }
 
 #progressPercent {
     font-weight: 600;
-    color: var(--secondary-color);
-    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    color: var(--accent-gold);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
 }
 
 /* ============================================
@@ -3077,10 +3073,10 @@ input[type="time"]::-webkit-datetime-edit-minute-field:focus {
 }
 
 .music-float-ball.playing {
-    animation: pulse 1.5s ease-in-out infinite;
+    animation: musicBallPulse 1.5s ease-in-out infinite;
 }
 
-@keyframes pulse {
+@keyframes musicBallPulse {
     0%, 100% {
         transform: translateY(-50%) scale(1);
         box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
