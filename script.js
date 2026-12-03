@@ -1135,6 +1135,7 @@ class CountdownTimer {
     updateUILanguage() {
         i18nManager.updateAllText();
         this.updateTargetYear();
+        this.updateYearProgress();
         this.updateEventCountdownIndicator();
     }
 
