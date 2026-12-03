@@ -646,7 +646,7 @@ class CountdownTimer {
             shape: shape,
             rotation: Math.random() * Math.PI * 2,
             rotationSpeed: (Math.random() - 0.5) * 0.02,
-            hue: Math.random() * 60 + 30
+            hue: Math.random() * 80 + 240  // 紫-蓝-金 色调范围
         };
     }
 
@@ -680,7 +680,7 @@ class CountdownTimer {
         const width = window.innerWidth;
         const height = window.innerHeight;
         
-        ctx.fillStyle = 'rgba(10, 5, 15, 0.12)';
+        ctx.fillStyle = 'rgba(8, 0, 18, 0.12)';
         ctx.fillRect(0, 0, width, height);
         
         if (this.perfConfig.qualityLevel >= 0.6) {
@@ -705,8 +705,8 @@ class CountdownTimer {
         const connectionDist = this.connectionDistance;
         const ctx = this.ctx;
         
-        ctx.strokeStyle = 'rgba(255, 215, 0, 0.15)';
-        ctx.lineWidth = 0.5;
+        ctx.strokeStyle = 'rgba(167, 139, 250, 0.12)';
+        ctx.lineWidth = 0.6;
         
         let pathStarted = false;
         
@@ -744,8 +744,8 @@ class CountdownTimer {
         const ctx = this.ctx;
         
         const isAttracting = this.mouse.isAttracting;
-        ctx.strokeStyle = isAttracting ? 'rgba(255, 215, 0, 0.3)' : 'rgba(255, 107, 107, 0.3)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = isAttracting ? 'rgba(167, 139, 250, 0.25)' : 'rgba(244, 63, 94, 0.25)';
+        ctx.lineWidth = 0.8;
         
         ctx.beginPath();
         for (let i = 0; i < len; i++) {
@@ -875,12 +875,15 @@ class CountdownTimer {
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rotation);
         ctx.globalAlpha = p.opacity;
-        
+
         const size = p.size;
         const hue = p.hue;
-        
-        ctx.fillStyle = `hsl(${hue}, 100%, 70%)`;
-        
+
+        // 发光效果
+        ctx.shadowBlur = size * 3;
+        ctx.shadowColor = `hsla(${hue}, 100%, 65%, ${p.opacity * 0.6})`;
+        ctx.fillStyle = `hsl(${hue}, 95%, 72%)`;
+
         switch(p.shape) {
             case 'star':
                 this.drawStarFast(ctx, size);
@@ -893,7 +896,7 @@ class CountdownTimer {
                 ctx.arc(0, 0, size, 0, Math.PI * 2);
                 ctx.fill();
         }
-        
+
         ctx.restore();
     }
 
