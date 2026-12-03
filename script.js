@@ -2293,6 +2293,7 @@ class EventManager {
 class ShareManager {
     constructor(countdownTimer) {
         this.countdownTimer = countdownTimer;
+        this.qrcodeCanvas = null;
         this.init();
     }
 
