@@ -696,8 +696,7 @@ class CountdownTimer {
         const width = window.innerWidth;
         const height = window.innerHeight;
         
-        ctx.fillStyle = 'rgba(10, 5, 15, 0.12)';
-        ctx.fillRect(0, 0, width, height);
+        ctx.clearRect(0, 0, width, height);
         
         if (this.perfConfig.qualityLevel >= 0.6) {
             this.drawParticleConnectionsOptimized();
@@ -1135,6 +1134,7 @@ class CountdownTimer {
     updateUILanguage() {
         i18nManager.updateAllText();
         this.updateTargetYear();
+        this.updateYearProgress();
         this.updateEventCountdownIndicator();
     }
 
@@ -1571,9 +1571,9 @@ class CountdownTimer {
         const themeChangeDelay = rippleConfig.duration * 0.3;
         
         setTimeout(() => {
-            body.classList.remove('theme-festival', 'theme-neon', 'theme-luxury', 'theme-space', 'theme-soft', 'theme-blue', 'theme-purple', 'theme-gold', 'theme-emerald', 'theme-black');
+            body.classList.remove('theme-festival', 'theme-neon', 'theme-luxury', 'theme-space', 'theme-soft', 'theme-red', 'theme-blue', 'theme-purple', 'theme-gold', 'theme-emerald', 'theme-black');
             
-            if (theme !== 'red') {
+            if (theme) {
                 body.classList.add(`theme-${theme}`);
             }
             

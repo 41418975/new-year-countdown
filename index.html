@@ -17,49 +17,96 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://player.xfyun.club" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.tailwindcss.com" defer></script>
     <script src="i18n.js"></script>
 </head>
 <body class="min-h-screen overflow-x-hidden">
+    <div class="aurora" aria-hidden="true">
+        <span class="aurora-blob aurora-blob-a"></span>
+        <span class="aurora-blob aurora-blob-b"></span>
+        <span class="aurora-blob aurora-blob-c"></span>
+        <span class="aurora-grid"></span>
+    </div>
     <canvas id="particleCanvas" class="fixed top-0 left-0 w-full h-full z-0"></canvas>
     
     <div class="relative z-10 h-full flex flex-col">
-        <header class="py-4 px-4">
-            <div class="max-w-6xl mx-auto flex justify-between items-center">
-                <h1 class="text-2xl md:text-3xl font-bold text-white drop-shadow-lg" id="siteTitle">
-                    🎊 跨年倒计时
-                </h1>
-                <div class="flex gap-2 items-center flex-wrap">
-                    <button id="settingsBtn" class="bg-white/20 hover:bg-white/30 text-white w-10 h-10 rounded-full font-semibold transition-all duration-300 hover:scale-105 border border-white/30 flex items-center justify-center" title="设置">
-                        ⚙️
+        <header class="site-header">
+            <div class="nav-shell max-w-6xl mx-auto">
+                <a class="brand" href="/" aria-label="跨年倒计时">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2.6l2.3 6.1 6.1 2.3-6.1 2.3L12 19.4l-2.3-6.1L3.6 11l6.1-2.3z"/>
+                        </svg>
+                    </span>
+                    <span class="brand-copy">
+                        <h1 class="brand-title" id="siteTitle">跨年倒计时</h1>
+                        <span class="brand-sub">NEW YEAR COUNTDOWN</span>
+                    </span>
+                </a>
+                <nav class="nav-actions" aria-label="功能导航">
+                    <button id="settingsBtn" type="button" class="nav-btn" title="设置" data-i18n-title="navSettings">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 8.9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        <span class="nav-label" data-i18n="navSettings">设置</span>
                     </button>
-                    <button id="eventsBtn" class="bg-white/20 hover:bg-white/30 text-white w-10 h-10 rounded-full font-semibold transition-all duration-300 hover:scale-105 border border-white/30 flex items-center justify-center" title="事件管理">
-                        📅
+                    <button id="eventsBtn" type="button" class="nav-btn" title="事件管理" data-i18n-title="navEvents">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4.5" width="18" height="17" rx="3"/>
+                            <path d="M16 2.5v4M8 2.5v4M3 10h18"/>
+                            <path d="M8 14h2M14 14h2M8 17.5h2M14 17.5h2"/>
+                        </svg>
+                        <span class="nav-label" data-i18n="navEvents">事件</span>
                     </button>
-                    <button id="shareBtn" class="bg-white/20 hover:bg-white/30 text-white w-10 h-10 rounded-full font-semibold transition-all duration-300 hover:scale-105 border border-white/30 flex items-center justify-center" title="分享">
-                        📤
+                    <button id="shareBtn" type="button" class="nav-btn" title="分享" data-i18n-title="navShare">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <path d="M8.6 13.5l6.8 3.9M15.4 6.6L8.6 10.5"/>
+                        </svg>
+                        <span class="nav-label" data-i18n="navShare">分享</span>
                     </button>
-                    <button id="historyBtn" class="bg-white/20 hover:bg-white/30 text-white w-10 h-10 rounded-full font-semibold transition-all duration-300 hover:scale-105 border border-white/30 flex items-center justify-center" title="历史统计" data-i18n-title="history">
-                        📊
+                    <button id="historyBtn" type="button" class="nav-btn" title="历史统计" data-i18n-title="navHistory">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 3v18h18"/>
+                            <path d="M7 15v3M12 10v8M17 6v12"/>
+                        </svg>
+                        <span class="nav-label" data-i18n="navHistory">历史</span>
                     </button>
-                    <div class="relative">
-                        <button id="languageBtn" class="bg-white/20 hover:bg-white/30 text-white w-10 h-10 rounded-full font-semibold transition-all duration-300 hover:scale-105 border border-white/30 flex items-center justify-center" title="语言 / Language" data-i18n-title="language">
-                            🌐
-                        </button>
-                    </div>
-                </div>
+                    <div class="nav-divider" aria-hidden="true"></div>
+                    <button id="languageBtn" type="button" class="nav-btn" title="语言 / Language" data-i18n-title="navLanguage">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M3 12h18M12 3c2.6 2.6 4 5.6 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.6-4-9s1.4-6.4 4-9z"/>
+                        </svg>
+                        <span class="nav-label" data-i18n="navLanguage">语言</span>
+                    </button>
+                </nav>
             </div>
         </header>
         <main class="flex-grow flex items-center justify-center px-4 py-4 overflow-hidden">
-            <div class="text-center max-w-4xl mx-auto">
-                <div class="mb-8">
-                    <h2 class="text-xl md:text-2xl text-white/90 mb-2" id="countdownTitle" data-i18n="countdownTitle">距离新年还有</h2>
-                    <p class="text-lg text-white/70" id="targetYear"></p>
+            <div class="text-center max-w-4xl mx-auto w-full">
+                <div class="hero">
+                    <div class="hero-eyebrow">
+                        <span class="eyebrow-dot" aria-hidden="true"></span>
+                        <span data-i18n="heroEyebrow">跨年 · 倒计时</span>
+                    </div>
+                    <h2 class="hero-title" id="countdownTitle" data-i18n="countdownTitle">距离新年还有</h2>
+                    <div class="hero-date-chip">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4.5" width="18" height="17" rx="3"/>
+                            <path d="M16 2.5v4M8 2.5v4M3 10h18"/>
+                        </svg>
+                        <p id="targetYear"></p>
+                    </div>
                 </div>
 
-                <div id="countdownContainer" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8 mb-12">
-                    <div class="countdown-card bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                <div id="countdownContainer" class="countdown-grid">
+                    <div class="countdown-card">
                         <div class="flip-clock-wrapper">
                             <div class="flip-clock" id="daysFlip">
                                 <div class="flip-clock-inner">
@@ -67,9 +114,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="text-sm md:text-base text-white/80" data-i18n="days">天</div>
+                        <div class="unit-meta">
+                            <span class="unit-label" data-i18n="days">天</span>
+                            <span class="unit-code">D</span>
+                        </div>
                     </div>
-                    <div class="countdown-card bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                    <div class="countdown-card">
                         <div class="flip-clock-wrapper">
                             <div class="flip-clock" id="hoursFlip">
                                 <div class="flip-clock-inner">
@@ -77,9 +127,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="text-sm md:text-base text-white/80" data-i18n="hours">时</div>
+                        <div class="unit-meta">
+                            <span class="unit-label" data-i18n="hours">时</span>
+                            <span class="unit-code">H</span>
+                        </div>
                     </div>
-                    <div class="countdown-card bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                    <div class="countdown-card">
                         <div class="flip-clock-wrapper">
                             <div class="flip-clock" id="minutesFlip">
                                 <div class="flip-clock-inner">
@@ -87,9 +140,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="text-sm md:text-base text-white/80" data-i18n="minutes">分</div>
+                        <div class="unit-meta">
+                            <span class="unit-label" data-i18n="minutes">分</span>
+                            <span class="unit-code">M</span>
+                        </div>
                     </div>
-                    <div class="countdown-card bg-white/10 backdrop-blur-md rounded-2xl p-6 md:p-8 border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-105">
+                    <div class="countdown-card">
                         <div class="flip-clock-wrapper">
                             <div class="flip-clock" id="secondsFlip">
                                 <div class="flip-clock-inner">
@@ -97,7 +153,10 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="text-sm md:text-base text-white/80" data-i18n="seconds">秒</div>
+                        <div class="unit-meta">
+                            <span class="unit-label" data-i18n="seconds">秒</span>
+                            <span class="unit-code">S</span>
+                        </div>
                     </div>
                 </div>
 
@@ -116,32 +175,30 @@
                     </button>
                 </div>
 
-                <div id="messageContainer" class="mt-8">
-                    <p class="text-white/70 text-sm md:text-base" data-i18n="themeHint">
-                        设置中可以选择切换不同的主题
-                    </p>
-                </div>
-
-                <div class="progress-section mt-8 max-w-2xl mx-auto">
-                    <div class="flex justify-between text-white/60 text-sm mb-2">
-                        <span data-i18n="yearStart">年初</span>
-                        <span id="progressPercent">0%</span>
-                        <span data-i18n="yearEnd">年末</span>
+                <section class="progress-section mx-auto" aria-labelledby="progressLabel">
+                    <div class="progress-card">
+                        <div class="progress-head">
+                            <span class="progress-label" id="progressLabel" data-i18n="yearProgress">年度进度</span>
+                            <span id="progressPercent" class="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div id="yearProgress" class="progress-bar" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-foot">
+                            <span data-i18n="yearStart">年初</span>
+                            <span id="progressText" class="progress-days"></span>
+                            <span data-i18n="yearEnd">年末</span>
+                        </div>
                     </div>
-                    <div class="progress-bar-container h-2 bg-white/10 rounded-full overflow-hidden backdrop-blur-sm border border-white/10">
-                        <div id="yearProgress" class="progress-bar h-full rounded-full transition-all duration-1000" style="width: 0%"></div>
-                    </div>
-                    <p class="text-white/50 text-xs mt-2 text-center" id="progressText" data-i18n="yearProgress">年度进度</p>
-                </div>
+                </section>
 
-                <div class="shortcuts-hint mt-6 text-center">
-                    <p class="text-white/40 text-xs">
-                        <span data-i18n="shortcuts">快捷键(仅限电脑🖥️)</span>: <span class="text-white/60">M</span> <span data-i18n="shortcutMusic">音乐</span> | 
-                        <span class="text-white/60">S</span> <span data-i18n="shortcutSettings">设置</span> | 
-                        <span class="text-white/60">E</span> <span data-i18n="shortcutEvents">事件</span> |
-                        <span class="text-white/60">P</span> <span data-i18n="shortcutShare">分享</span> |
-                        <span class="text-white/60">H</span> <span data-i18n="shortcutHistory">历史</span>
-                    </p>
+                <div class="shortcut-bar" aria-hidden="true">
+                    <span class="shortcut-hint" data-i18n="shortcuts">快捷键</span>
+                    <span class="shortcut-item"><kbd>M</kbd><span data-i18n="shortcutMusic">音乐</span></span>
+                    <span class="shortcut-item"><kbd>S</kbd><span data-i18n="shortcutSettings">设置</span></span>
+                    <span class="shortcut-item"><kbd>E</kbd><span data-i18n="shortcutEvents">事件</span></span>
+                    <span class="shortcut-item"><kbd>P</kbd><span data-i18n="shortcutShare">分享</span></span>
+                    <span class="shortcut-item"><kbd>H</kbd><span data-i18n="shortcutHistory">历史</span></span>
                 </div>
 
                 <div id="settingsPanel" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
@@ -687,7 +744,7 @@
             </div>
         </div>
 
-        <footer class="py-6 px-4 text-center mt-auto">
+        <footer class="site-footer py-6 px-4 text-center mt-auto">
             <p class="text-white/60 text-sm" id="footerText">
                 <span data-i18n="footer">© 跨年倒计时 | 用爱与希望迎接新的一年 晚梦出品必属精品</span>
             </p>
