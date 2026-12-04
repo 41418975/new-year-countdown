@@ -1203,7 +1203,10 @@ class CountdownTimer {
     }
 
     loadThemeSettings() {
-        const savedColorTheme = localStorage.getItem('countdownTheme') || 'festival';
+        const activeThemeClass = Array.from(document.body.classList).find((name) => name.indexOf('theme-') === 0);
+        const savedColorTheme = activeThemeClass
+            ? activeThemeClass.slice(6)
+            : (localStorage.getItem('countdownTheme') || 'festival');
         const savedFontSize = parseInt(localStorage.getItem('fontSize')) || 100;
         
         this.selectedColorTheme = savedColorTheme;
@@ -1489,6 +1492,7 @@ class CountdownTimer {
             luxury: { primary: '#CA8A04', secondary: '#FBBF24' },
             space: { primary: '#3B82F6', secondary: '#F8FAFC' },
             soft: { primary: '#F472B6', secondary: '#22C55E' },
+            dusk: { primary: '#D8A0B8', secondary: '#A8C8B8' },
             red: { primary: '#C41E3A', secondary: '#FFD700' },
             blue: { primary: '#1E3A8A', secondary: '#60A5FA' },
             purple: { primary: '#7C3AED', secondary: '#C4B5FD' },
@@ -1571,7 +1575,7 @@ class CountdownTimer {
         const themeChangeDelay = rippleConfig.duration * 0.3;
         
         setTimeout(() => {
-            body.classList.remove('theme-festival', 'theme-neon', 'theme-luxury', 'theme-space', 'theme-soft', 'theme-red', 'theme-blue', 'theme-purple', 'theme-gold', 'theme-emerald', 'theme-black');
+            body.classList.remove('theme-festival', 'theme-neon', 'theme-luxury', 'theme-space', 'theme-soft', 'theme-dusk', 'theme-red', 'theme-blue', 'theme-purple', 'theme-gold', 'theme-emerald', 'theme-black');
             
             if (theme) {
                 body.classList.add(`theme-${theme}`);

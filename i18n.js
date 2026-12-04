@@ -208,6 +208,7 @@ const i18n = {
             luxury: '💎 奢华',
             space: '🚀 星空',
             soft: '🌸 柔和',
+            dusk: '🌆 暮色',
             red: '红色',
             blue: '蓝色',
             purple: '紫色',
@@ -221,7 +222,8 @@ const i18n = {
             neon: '深夜霓虹 - OLED优化 (推荐)',
             luxury: '奢华金夜 - 高端大气',
             space: '星空科技 - 宇宙背景 (推荐)',
-            soft: '温馨柔和 - 家庭友好'
+            soft: '温馨柔和 - 家庭友好',
+            dusk: '暮色柔光 - 低亮度黄昏氛围'
         },
         
         months: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
@@ -446,6 +448,7 @@ const i18n = {
             luxury: '💎 Luxury',
             space: '🚀 Space',
             soft: '🌸 Soft',
+            dusk: '🌆 Dusk',
             red: 'Red',
             blue: 'Blue',
             purple: 'Purple',
@@ -459,7 +462,8 @@ const i18n = {
             neon: 'Neon Night - OLED Optimized (Recommended)',
             luxury: 'Luxury Gold - Premium',
             space: 'Space Tech - Universe Background (Recommended)',
-            soft: 'Soft & Warm - Family Friendly'
+            soft: 'Soft & Warm - Family Friendly',
+            dusk: 'Dusk Glow - Low-light twilight'
         },
         
         months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -684,6 +688,7 @@ const i18n = {
             luxury: '💎 ラグジュアリー',
             space: '🚀 スペース',
             soft: '🌸 ソフト',
+            dusk: '🌆 トワイライト',
             red: 'レッド',
             blue: 'ブルー',
             purple: 'パープル',
@@ -697,7 +702,8 @@ const i18n = {
             neon: 'ネオンナイト - OLED最適化（推奨）',
             luxury: 'ラグジュアリーゴールド - プレミアム',
             space: 'スペーステック - 宇宙背景（推奨）',
-            soft: 'ソフト＆ウォーム - ファミリーフレンドリー'
+            soft: 'ソフト＆ウォーム - ファミリーフレンドリー',
+            dusk: 'トワイライト - 低輝度の夕暮れ'
         },
         
         months: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
@@ -922,6 +928,7 @@ const i18n = {
             luxury: '💎 럭셔리',
             space: '🚀 스페이스',
             soft: '🌸 소프트',
+            dusk: '🌆 황혼',
             red: '레드',
             blue: '블루',
             purple: '퍼플',
@@ -935,7 +942,8 @@ const i18n = {
             neon: '네온 나이트 - OLED 최적화 (추천)',
             luxury: '럭셔리 골드 - 프리미엄',
             space: '스페이스 테크 - 우주 배경 (추천)',
-            soft: '소프트 & 웜 - 가족 친화적'
+            soft: '소프트 & 웜 - 가족 친화적',
+            dusk: '황혼 무드 - 은은한 저조도'
         },
         
         months: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],

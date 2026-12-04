@@ -5,7 +5,7 @@
 (function () {
     'use strict';
 
-    const THEMES = ['festival', 'neon', 'luxury', 'space', 'soft', 'red', 'blue', 'purple', 'gold', 'emerald', 'black'];
+    const THEMES = ['festival', 'neon', 'luxury', 'space', 'soft', 'dusk', 'red', 'blue', 'purple', 'gold', 'emerald', 'black'];
     let timer = null;
     let stageIdleTimer = null;
     let posterCanvas = null;

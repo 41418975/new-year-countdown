@@ -1053,6 +1053,69 @@ body.theme-soft {
     color: #4D6B5C;
 }
 
+/* ---------- Dusk theme ---------- */
+body.theme-dusk {
+    --bg-gradient-start: #241A28;
+    --bg-gradient-mid: #382633;
+    --bg-gradient-end: #2B2038;
+    --bg-glow-top: rgba(216, 160, 184, 0.22);
+    --bg-glow-corner: rgba(168, 200, 184, 0.08);
+    --aurora-1: rgba(216, 160, 184, 0.28);
+    --aurora-2: rgba(185, 166, 216, 0.20);
+    --aurora-3: rgba(168, 200, 184, 0.16);
+    --grid-line: rgba(243, 232, 238, 0.035);
+    --primary-color: #D8A0B8;
+    --primary-light: #EBC8D8;
+    --secondary-color: #B9A6D8;
+    --secondary-light: #DCD2EC;
+    --accent-color: #A8C8B8;
+}
+
+.theme-dusk .nav-shell {
+    background: linear-gradient(180deg, rgba(48, 34, 48, 0.78), rgba(24, 17, 30, 0.62));
+    border-color: rgba(216, 160, 184, 0.12);
+}
+
+.theme-dusk .hero-title {
+    background: linear-gradient(180deg, #FFF6F9 0%, rgba(230, 201, 214, 0.78) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 14px 34px rgba(216, 160, 184, 0.18));
+}
+
+.theme-dusk .countdown-card {
+    background: linear-gradient(180deg, rgba(255, 235, 244, 0.085) 0%, rgba(255, 235, 244, 0.025) 100%);
+    border-color: rgba(255, 235, 244, 0.10);
+}
+
+.theme-dusk .countdown-card:nth-child(1) { --unit-accent: #D8A0B8; --unit-glow: rgba(216, 160, 184, 0.26); }
+.theme-dusk .countdown-card:nth-child(2) { --unit-accent: #B9A6D8; --unit-glow: rgba(185, 166, 216, 0.24); }
+.theme-dusk .countdown-card:nth-child(3) { --unit-accent: #D9B3C6; --unit-glow: rgba(217, 179, 198, 0.24); }
+.theme-dusk .countdown-card:nth-child(4) { --unit-accent: #A8C8B8; --unit-glow: rgba(168, 200, 184, 0.22); }
+
+.theme-dusk .flip-digit {
+    background: linear-gradient(180deg, #FFF6F9 0%, #E6C9D6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 8px 26px rgba(216, 160, 184, 0.18));
+}
+
+.theme-dusk #progressPercent {
+    color: #DCC6E8;
+    text-shadow: 0 0 18px rgba(185, 166, 216, 0.35);
+}
+
+.theme-dusk #particleCanvas {
+    opacity: 0.64;
+}
+
+.theme-preview-box.theme-dusk {
+    background: linear-gradient(135deg, rgba(216, 160, 184, 0.20), rgba(168, 200, 184, 0.10));
+    border-color: rgba(216, 160, 184, 0.30);
+}
+
 .theme-soft .aurora-blob {
     opacity: 0.32;
     mix-blend-mode: normal;
