@@ -65,15 +65,20 @@ body.theme-space {
 }
 
 body.theme-soft {
-    --bg-gradient-start: #FFF8FC;
-    --bg-gradient-mid: #FDEBF4;
-    --bg-gradient-end: #F6E9FF;
-    --bg-glow-top: rgba(244, 114, 182, 0.20);
-    --bg-glow-corner: rgba(168, 85, 247, 0.10);
-    --aurora-1: rgba(244, 114, 182, 0.30);
-    --aurora-2: rgba(251, 207, 232, 0.40);
-    --aurora-3: rgba(196, 181, 253, 0.28);
-    --grid-line: rgba(157, 23, 77, 0.045);
+    --bg-gradient-start: #ECE3EB;
+    --bg-gradient-mid: #E5D9E3;
+    --bg-gradient-end: #DFD9EA;
+    --bg-glow-top: rgba(216, 131, 166, 0.16);
+    --bg-glow-corner: rgba(160, 130, 200, 0.08);
+    --aurora-1: rgba(216, 131, 166, 0.20);
+    --aurora-2: rgba(183, 156, 217, 0.18);
+    --aurora-3: rgba(143, 191, 166, 0.14);
+    --grid-line: rgba(92, 41, 66, 0.035);
+    --primary-color: #D887A8;
+    --primary-light: #F0C5D5;
+    --secondary-color: #B89CD6;
+    --secondary-light: #E4D8F0;
+    --accent-color: #8FBFA6;
 }
 
 body.theme-red {
@@ -888,18 +893,18 @@ body.theme-soft {
 }
 
 .theme-soft .brand-title {
-    color: #7A1049;
+    color: #5A2B43;
     background: none;
-    -webkit-text-fill-color: #7A1049;
+    -webkit-text-fill-color: #5A2B43;
 }
 
 .theme-soft .brand-sub {
-    color: rgba(157, 23, 77, 0.42);
+    color: rgba(90, 43, 67, 0.38);
 }
 
 .theme-soft .brand-mark {
-    background: linear-gradient(135deg, #F472B6 0%, #A855F7 100%);
-    box-shadow: 0 10px 24px -8px rgba(236, 72, 153, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #DBA0BB 0%, #A9C9B8 100%);
+    box-shadow: 0 10px 24px -10px rgba(90, 43, 67, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .theme-soft .site-header {
@@ -907,106 +912,145 @@ body.theme-soft {
 }
 
 .theme-soft .nav-shell {
-    background: rgba(255, 255, 255, 0.72);
-    border-color: rgba(157, 23, 77, 0.10);
-    box-shadow: 0 18px 40px -24px rgba(157, 23, 77, 0.28), inset 0 1px 0 #fff;
+    background: rgba(255, 255, 255, 0.48);
+    border-color: rgba(90, 43, 67, 0.08);
+    box-shadow: 0 18px 40px -26px rgba(90, 43, 67, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .theme-soft .nav-btn {
-    color: rgba(122, 16, 73, 0.6);
+    color: rgba(90, 43, 67, 0.55);
 }
 
 .theme-soft .nav-btn:hover {
-    color: #7A1049;
-    background: rgba(157, 23, 77, 0.06);
-    border-color: rgba(157, 23, 77, 0.1);
+    color: #5A2B43;
+    background: rgba(90, 43, 67, 0.05);
+    border-color: rgba(90, 43, 67, 0.08);
 }
 
 .theme-soft .nav-divider {
-    background: rgba(157, 23, 77, 0.12);
+    background: rgba(90, 43, 67, 0.1);
 }
 
 .theme-soft .hero-eyebrow {
-    background: rgba(255, 255, 255, 0.55);
-    border-color: rgba(157, 23, 77, 0.1);
-    color: rgba(122, 16, 73, 0.55);
+    background: rgba(255, 255, 255, 0.32);
+    border-color: rgba(90, 43, 67, 0.08);
+    color: rgba(90, 43, 67, 0.5);
 }
 
 .theme-soft .hero-title {
-    background: linear-gradient(180deg, #7A1049 0%, rgba(122, 16, 73, 0.62) 100%);
+    background: linear-gradient(180deg, #5A2B43 0%, rgba(90, 43, 67, 0.55) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 12px 26px rgba(157, 23, 77, 0.16));
+    filter: drop-shadow(0 12px 26px rgba(90, 43, 67, 0.12));
 }
 
 .theme-soft .hero-date-chip {
-    background: rgba(255, 255, 255, 0.6);
-    border-color: rgba(157, 23, 77, 0.1);
-    color: rgba(122, 16, 73, 0.62);
+    background: rgba(255, 255, 255, 0.38);
+    border-color: rgba(90, 43, 67, 0.08);
+    color: rgba(90, 43, 67, 0.6);
 }
 
 .theme-soft .countdown-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.45) 100%);
-    border-color: rgba(157, 23, 77, 0.09);
-    box-shadow: 0 28px 60px -34px rgba(157, 23, 77, 0.35), inset 0 1px 0 #fff;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.50) 0%, rgba(255, 255, 255, 0.24) 100%);
+    border-color: rgba(90, 43, 67, 0.07);
+    box-shadow: 0 22px 48px -32px rgba(90, 43, 67, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .theme-soft .countdown-card::after {
-    opacity: 0.5;
+    opacity: 0.35;
+}
+
+.theme-soft #days,
+.theme-soft #hours,
+.theme-soft #minutes,
+.theme-soft #seconds {
+    background: linear-gradient(180deg, #6B334E 0%, #A05E7C 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(90, 43, 67, 0.16));
 }
 
 .theme-soft .unit-label {
-    color: rgba(122, 16, 73, 0.55);
+    color: rgba(90, 43, 67, 0.5);
 }
 
 .theme-soft .unit-code {
-    color: rgba(122, 16, 73, 0.3);
-    border-color: rgba(157, 23, 77, 0.14);
+    color: rgba(90, 43, 67, 0.26);
+    border-color: rgba(90, 43, 67, 0.12);
 }
 
 .theme-soft .progress-card {
-    background: rgba(255, 255, 255, 0.55);
-    border-color: rgba(157, 23, 77, 0.09);
-    box-shadow: 0 24px 50px -34px rgba(157, 23, 77, 0.3), inset 0 1px 0 #fff;
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(90, 43, 67, 0.07);
+    box-shadow: 0 20px 44px -32px rgba(90, 43, 67, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .theme-soft .progress-label {
-    color: rgba(122, 16, 73, 0.55);
+    color: rgba(90, 43, 67, 0.5);
 }
 
 .theme-soft #progressPercent {
-    color: #BE185D;
+    color: #9A5476;
     text-shadow: none;
 }
 
 .theme-soft .progress-foot,
 .theme-soft .progress-days {
-    color: rgba(122, 16, 73, 0.42);
+    color: rgba(90, 43, 67, 0.38);
 }
 
 .theme-soft .progress-bar-container {
-    background: rgba(157, 23, 77, 0.08);
-    border-color: rgba(157, 23, 77, 0.06);
+    background: rgba(90, 43, 67, 0.06);
+    border-color: rgba(90, 43, 67, 0.05);
 }
 
 .theme-soft .shortcut-bar,
 .theme-soft .shortcut-hint {
-    color: rgba(122, 16, 73, 0.4);
+    color: rgba(90, 43, 67, 0.38);
 }
 
 .theme-soft .shortcut-item kbd {
-    background: rgba(255, 255, 255, 0.6);
-    border-color: rgba(157, 23, 77, 0.12);
-    color: rgba(122, 16, 73, 0.65);
+    background: rgba(255, 255, 255, 0.42);
+    border-color: rgba(90, 43, 67, 0.1);
+    color: rgba(90, 43, 67, 0.6);
 }
 
 .theme-soft footer.site-footer {
-    border-top-color: rgba(157, 23, 77, 0.08);
+    border-top-color: rgba(90, 43, 67, 0.07);
 }
 
 .theme-soft footer.site-footer p {
-    color: rgba(122, 16, 73, 0.35);
+    color: rgba(90, 43, 67, 0.32);
+}
+
+.theme-soft #particleCanvas {
+    opacity: 0.4;
+}
+
+.theme-preview-box.theme-soft {
+    background: linear-gradient(135deg, rgba(216, 131, 166, 0.18), rgba(143, 191, 166, 0.10));
+    border-color: rgba(90, 43, 67, 0.18);
+}
+
+.theme-preview-box.theme-soft .preview-title,
+.theme-preview-box.theme-soft .preview-number {
+    color: #5A2B43;
+}
+
+.theme-preview-box.theme-soft .preview-number {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(90, 43, 67, 0.08);
+}
+
+.theme-preview-box.theme-soft .preview-text {
+    color: rgba(90, 43, 67, 0.55);
+}
+
+.theme-preview-box.theme-soft .preview-badge {
+    background: rgba(143, 191, 166, 0.22);
+    color: #4D6B5C;
 }
 
 .theme-soft .aurora-blob {
