@@ -18,10 +18,10 @@
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://player.xfyun.club" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="refresh.css">
+    <link rel="stylesheet" href="style.css?v=20261209-1">
+    <link rel="stylesheet" href="refresh.css?v=20261209-1">
     <script src="https://cdn.tailwindcss.com" defer></script>
-    <script src="i18n.js"></script>
+    <script src="i18n.js?v=20261209-1"></script>
 </head>
 <body class="min-h-screen overflow-x-hidden">
     <div class="aurora" aria-hidden="true">
@@ -85,7 +85,7 @@
                         </svg>
                         <span class="nav-label" data-i18n="navHistory">历史</span>
                     </button>
-                    <button id="collageBtn" type="button" class="nav-btn" title="拼图工坊" data-i18n-title="collageStudio">
+                    <a id="collageBtn" class="nav-btn" href="collage.html" target="_blank" rel="noopener" title="拼图工坊" aria-label="拼图工坊" data-i18n-title="collageStudio">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/>
                             <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
@@ -93,7 +93,7 @@
                             <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
                         </svg>
                         <span class="nav-label" data-i18n="collageNav">拼图</span>
-                    </button>
+                    </a>
                     <div class="nav-divider" aria-hidden="true"></div>
                     <button id="languageBtn" type="button" class="nav-btn" title="语言 / Language" data-i18n-title="navLanguage">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -655,7 +655,7 @@
                     生成分享海报
                 </button>
 
-                <button id="openCollageBtn" class="collage-entry" type="button">
+                <a id="openCollageBtn" class="collage-entry" href="collage.html" target="_blank" rel="noopener">
                     <span class="collage-entry-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/>
@@ -669,7 +669,7 @@
                         <small data-i18n="collageDesc">把照片拼成分享图</small>
                     </span>
                     <span class="collage-entry-arrow" aria-hidden="true">→</span>
-                </button>
+                </a>
             </div>
         </div>
 
@@ -837,7 +837,7 @@
     <div id="xf-MusicPlayer" data-cdnName="https://player.xfyun.club/js" data-songList="17781138096" data-fadeOutAutoplay></div>
     <script src="https://player.xfyun.club/js/xf-MusicPlayer/js/xf-MusicPlayer.min.js"></script>
     <script src="qrcode.js"></script>
-    <script src="script.js"></script>
-    <script src="enhance.js"></script>
+    <script src="script.js?v=20261209-1"></script>
+    <script src="enhance.js?v=20261209-1"></script>
 </body>
 </html>

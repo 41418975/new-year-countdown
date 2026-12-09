@@ -361,6 +361,7 @@ body > div.relative.z-10 {
     font-size: 13px;
     font-weight: 500;
     line-height: 1;
+    text-decoration: none;
     cursor: pointer;
     transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
@@ -1291,6 +1292,7 @@ body.stage-mode .stage-exit:hover {
     background: rgba(255, 255, 255, 0.035);
     color: #fff;
     text-align: left;
+    text-decoration: none;
     cursor: pointer;
     transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }

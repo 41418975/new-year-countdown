@@ -587,13 +587,6 @@
         return new URL('collage.html', window.location.href).href;
     }
 
-    function openCollage() {
-        const win = window.open(collageUrl(), '_blank');
-        if (!win) {
-            timer?.shareManager?.showToast?.('请允许浏览器弹出窗口后重试');
-        }
-    }
-
     function openPosterInCollage() {
         if (!posterCanvas) return;
         const win = window.open(collageUrl(), '_blank');
@@ -620,8 +613,6 @@
     }
 
     function setupCollage() {
-        $('collageBtn')?.addEventListener('click', openCollage);
-        $('openCollageBtn')?.addEventListener('click', openCollage);
         $('posterToCollageBtn')?.addEventListener('click', openPosterInCollage);
     }
 
