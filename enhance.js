@@ -320,6 +320,36 @@
         ctx.closePath();
     }
 
+    function drawClockMark(ctx, cx, cy, size) {
+        const clockX = cx - size * 0.04;
+        const clockY = cy + size * 0.05;
+        const radius = size * 0.29;
+        ctx.save();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.lineWidth = Math.max(2, size * 0.055);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        ctx.beginPath();
+        ctx.arc(clockX, clockY, radius, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(clockX, clockY - radius * 0.52);
+        ctx.lineTo(clockX, clockY);
+        ctx.lineTo(clockX + radius * 0.55, clockY + radius * 0.35);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(clockX, clockY, size * 0.035, 0, Math.PI * 2);
+        ctx.fill();
+
+        drawStar(ctx, cx + size * 0.34, cy - size * 0.30, size * 0.16, size * 0.055);
+        ctx.fill();
+        ctx.restore();
+    }
+
     function drawQRCode(ctx, text, x, y, size, darkColor) {
         if (typeof window.qrcode !== 'function') return false;
         try {
@@ -416,8 +446,7 @@
         roundRect(ctx, 72, 78, 78, 78, 22);
         ctx.fill();
         ctx.fillStyle = '#FFFFFF';
-        drawStar(ctx, 111, 117, 24, 9);
-        ctx.fill();
+        drawClockMark(ctx, 111, 117, 54);
 
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
