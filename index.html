@@ -85,6 +85,15 @@
                         </svg>
                         <span class="nav-label" data-i18n="navHistory">历史</span>
                     </button>
+                    <button id="collageBtn" type="button" class="nav-btn" title="拼图工坊" data-i18n-title="collageStudio">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/>
+                            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
+                            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+                            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+                        </svg>
+                        <span class="nav-label" data-i18n="collageNav">拼图</span>
+                    </button>
                     <div class="nav-divider" aria-hidden="true"></div>
                     <button id="languageBtn" type="button" class="nav-btn" title="语言 / Language" data-i18n-title="navLanguage">
                         <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -645,6 +654,22 @@
                 <button id="generatePosterBtn" class="poster-generate-btn" type="button" data-i18n="generatePoster">
                     生成分享海报
                 </button>
+
+                <button id="openCollageBtn" class="collage-entry" type="button">
+                    <span class="collage-entry-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/>
+                            <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/>
+                            <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+                            <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/>
+                        </svg>
+                    </span>
+                    <span class="collage-entry-text">
+                        <strong data-i18n="collageStudio">拼图工坊</strong>
+                        <small data-i18n="collageDesc">把照片拼成分享图</small>
+                    </span>
+                    <span class="collage-entry-arrow" aria-hidden="true">→</span>
+                </button>
             </div>
         </div>
 
@@ -658,6 +683,7 @@
                 <div class="poster-preview-wrap">
                     <img id="posterImage" alt="倒计时分享海报">
                 </div>
+                <button id="posterToCollageBtn" type="button" class="poster-collage-btn" data-i18n="usePosterForCollage">用这张海报做拼图</button>
                 <div class="poster-actions">
                     <button id="downloadPosterBtn" type="button" class="poster-download-btn" data-i18n="downloadPoster">下载海报</button>
                     <button id="closePosterBtn" type="button" class="poster-cancel-btn" data-i18n="cancel">取消</button>

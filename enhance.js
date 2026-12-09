@@ -583,6 +583,48 @@
         }, 'image/png');
     }
 
+    function collageUrl() {
+        return new URL('collage.html', window.location.href).href;
+    }
+
+    function openCollage() {
+        const win = window.open(collageUrl(), '_blank');
+        if (!win) {
+            timer?.shareManager?.showToast?.('请允许浏览器弹出窗口后重试');
+        }
+    }
+
+    function openPosterInCollage() {
+        if (!posterCanvas) return;
+        const win = window.open(collageUrl(), '_blank');
+        if (!win) {
+            timer?.shareManager?.showToast?.('请允许浏览器弹出窗口后重试');
+            return;
+        }
+
+        const dataUrl = posterCanvas.toDataURL('image/png');
+        const date = timer && timer.targetDate ? formatDateParam(timer.targetDate) : 'share';
+        const fileName = `countdown-poster-${date}.png`;
+        const targetOrigin = window.location.origin;
+
+        const handler = (event) => {
+            if (event.origin !== targetOrigin || event.source !== win) return;
+            if (event.data && event.data.type === 'collage-ready') {
+                win.postMessage({ type: 'countdown-poster', dataUrl, fileName }, targetOrigin);
+                window.removeEventListener('message', handler);
+            }
+        };
+
+        window.addEventListener('message', handler);
+        setTimeout(() => window.removeEventListener('message', handler), 15000);
+    }
+
+    function setupCollage() {
+        $('collageBtn')?.addEventListener('click', openCollage);
+        $('openCollageBtn')?.addEventListener('click', openCollage);
+        $('posterToCollageBtn')?.addEventListener('click', openPosterInCollage);
+    }
+
     function setupPoster() {
         $('generatePosterBtn')?.addEventListener('click', openPoster);
         $('closePoster')?.addEventListener('click', () => $('posterPanel')?.classList.add('hidden'));
@@ -602,6 +644,7 @@
         patchShareManager();
         setupStageMode();
         setupPoster();
+        setupCollage();
     }
 
     if (document.readyState === 'loading') {
