@@ -1521,10 +1521,8 @@
 
   /* ---------- 与跨年倒计时联动 ---------- */
 
-  window.addEventListener("message", async (event) => {
-    if (event.origin !== window.location.origin) return;
-    const data = event.data || {};
-    if (data.type !== "countdown-poster" || typeof data.dataUrl !== "string") return;
+  async function importPosterPayload(data) {
+    if (!data || data.type !== "countdown-poster" || typeof data.dataUrl !== "string") return;
     if (data.dataUrl === lastPosterDataUrl) return;
     lastPosterDataUrl = data.dataUrl;
 
@@ -1541,6 +1539,11 @@
     } catch (error) {
       toast("海报导入失败，请下载后手动上传");
     }
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== window.location.origin) return;
+    importPosterPayload(event.data);
   });
 
   /* ---------- 初始化 ---------- */
@@ -1549,6 +1552,23 @@
   applyBg(state.bg);
   applySpacing();
   renderGrid();
+
+  try {
+    const rawPoster = sessionStorage.getItem("countdown-collage-poster");
+    if (rawPoster) {
+      sessionStorage.removeItem("countdown-collage-poster");
+      const payload = JSON.parse(rawPoster);
+      if (payload && typeof payload.dataUrl === "string") {
+        importPosterPayload({
+          type: "countdown-poster",
+          dataUrl: payload.dataUrl,
+          fileName: payload.fileName
+        });
+      }
+    }
+  } catch (error) {
+    /* ignore invalid stored poster */
+  }
 
   if (window.opener) {
     const notifyOpener = () => {

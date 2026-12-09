@@ -589,27 +589,18 @@
 
     function openPosterInCollage() {
         if (!posterCanvas) return;
-        const win = window.open(collageUrl(), '_blank');
-        if (!win) {
-            timer?.shareManager?.showToast?.('请允许浏览器弹出窗口后重试');
+        const dataUrl = posterCanvas.toDataURL('image/jpeg', 0.92);
+        const date = timer && timer.targetDate ? formatDateParam(timer.targetDate) : 'share';
+        const fileName = `countdown-poster-${date}.jpg`;
+
+        try {
+            sessionStorage.setItem('countdown-collage-poster', JSON.stringify({ dataUrl, fileName }));
+        } catch (error) {
+            timer?.shareManager?.showToast?.('海报过大，请先下载后手动上传');
             return;
         }
 
-        const dataUrl = posterCanvas.toDataURL('image/png');
-        const date = timer && timer.targetDate ? formatDateParam(timer.targetDate) : 'share';
-        const fileName = `countdown-poster-${date}.png`;
-        const targetOrigin = window.location.origin;
-
-        const handler = (event) => {
-            if (event.origin !== targetOrigin || event.source !== win) return;
-            if (event.data && event.data.type === 'collage-ready') {
-                win.postMessage({ type: 'countdown-poster', dataUrl, fileName }, targetOrigin);
-                window.removeEventListener('message', handler);
-            }
-        };
-
-        window.addEventListener('message', handler);
-        setTimeout(() => window.removeEventListener('message', handler), 15000);
+        window.location.href = collageUrl();
     }
 
     function setupCollage() {
